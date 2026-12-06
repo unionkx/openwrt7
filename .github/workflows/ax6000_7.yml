@@ -2,8 +2,8 @@ name: Build ax6000_7
 on: 
   repository_dispatch:
   workflow_dispatch:
-  schedule:
-    - cron: 17 20 * * 1
+#  schedule:
+#    - cron: 17 20 * * 1
 env:
   CONFIG_FILE: ax6000.config
   CUSTOM_SH: custom7.sh
