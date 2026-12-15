@@ -3,7 +3,7 @@ on:
   repository_dispatch:
   workflow_dispatch:
 #  schedule:
-#    - cron: 7 18 * * 1
+#    - cron: 10 19 * * 3
 env:
   CONFIG_FILE: mt6000v.config
   CUSTOM_SH: custom7.sh
