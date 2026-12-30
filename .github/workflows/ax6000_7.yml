@@ -52,7 +52,7 @@ jobs:
       uses: actions/upload-artifact@main
       with:
         name: ax6000_7
-        path: openwrt/bin/targets/mediatek/filogic/openwrt-mediatek-filogic-xiaomi_redmi-router-ax6000-stock-squashfs-sysupgrade.bin"
+        path: openwrt/bin/targets/mediatek/filogic/openwrt-mediatek-filogic-xiaomi_redmi-router-ax6000-stock-squashfs-sysupgrade.bin
     - name: Delete workflow runs
       uses: Mattraks/delete-workflow-runs@main
       with:
