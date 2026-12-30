@@ -52,7 +52,7 @@ jobs:
       uses: actions/upload-artifact@main
       with:
         name: mt6000_7v
-        path: openwrt/bin
+        path: openwrt/bin/targets/mediatek/filogic
     - name: Delete workflow runs
       uses: Mattraks/delete-workflow-runs@main
       with:
