@@ -1,0 +1,66 @@
+name: Build ax6000_7v2
+on: 
+  repository_dispatch:
+  workflow_dispatch:
+  schedule:
+    - cron: 6 19 * * 2
+env:
+  CONFIG_FILE: ax6000v.config
+  CUSTOM_SH: custom7.sh
+jobs:
+  build:
+    runs-on: ubuntu-26.04
+    steps:
+    - name: Checkout
+      uses: actions/checkout@main
+    - name: Init environment
+      env:
+        DEBIAN_FRONTEND: noninteractive
+      run: |
+        sudo rm -rf /usr/local/lib/android /opt/hostedtoolcache/CodeQL /opt/microsoft
+        sudo apt-get update
+        sudo apt-get -y install build-essential clang llvm gawk gcc-multilib g++-multilib git libncurses-dev swig unzip bzip2
+        sudo apt-get -y autoremove --purge
+        sudo apt-get autoclean
+    - name: Clone source code
+      run: |
+        git clone --depth=1 -b openwrt-25.12 --single-branch https://github.com/openwrt/openwrt.git openwrt
+    - name: Update feeds
+      run: |
+        cd openwrt
+        ./scripts/feeds update -a
+    - name: Install feeds
+      run: |
+        cd openwrt
+        ./scripts/feeds install -a
+
+    - name: Add luci-app-manaray
+      run: |
+        cd openwrt
+        git clone --depth=1 -b ice https://github.com/unionkx/manaray.git package/manaray/
+        
+    - name: Config custom
+      run: |
+        [ -e $CONFIG_FILE ] && mv $CONFIG_FILE openwrt/.config
+        chmod +x $CUSTOM_SH
+        cd openwrt
+        $GITHUB_WORKSPACE/$CUSTOM_SH
+        make defconfig
+    - name: Download package
+      run: |
+        cd openwrt
+        make download -j1
+    - name: Build firmware
+      run: |
+        cd openwrt
+        make -j1
+    - name: Upload firmware
+      uses: actions/upload-artifact@main
+      with:
+        name: ax6000_7v2
+        path: openwrt/bin/targets/mediatek/filogic/openwrt-mediatek-filogic-xiaomi_redmi-router-ax6000-stock-squashfs-sysupgrade.bin
+    - name: Delete workflow runs
+      uses: Mattraks/delete-workflow-runs@main
+      with:
+        retain_days: 1
+        keep_minimum_runs: 1
