@@ -1,4 +1,4 @@
-name: Build ax6000_7v
+name: Build ax6000_7ice2
 on: 
   repository_dispatch:
   workflow_dispatch:
@@ -37,7 +37,7 @@ jobs:
     - name: Add luci-app-manaray
       run: |
         cd openwrt
-        git clone --depth=1 -b ice https://github.com/unionkx/manaray.git package/manaray/
+        git clone --depth=1 -b ice2 https://github.com/unionkx/manaray.git package/manaray/
         
         
     - name: Config custom
@@ -58,7 +58,7 @@ jobs:
     - name: Upload firmware
       uses: actions/upload-artifact@main
       with:
-        name: ax6000_7v
+        name: ax6000_7ice2
         path: openwrt/bin/targets/mediatek/filogic/openwrt-mediatek-filogic-xiaomi_redmi-router-ax6000-stock-squashfs-sysupgrade.bin
     - name: Delete workflow runs
       uses: Mattraks/delete-workflow-runs@main
