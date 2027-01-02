@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
     - name: Checkout
-      uses: actions/checkout@6
+      uses: actions/checkout@v7
     - name: Init environment
       env:
         DEBIAN_FRONTEND: noninteractive
@@ -55,12 +55,12 @@ jobs:
         cd openwrt
         make -j1
     - name: Upload firmware
-      uses: actions/upload-artifact@7
+      uses: actions/upload-artifact@v7
       with:
         name: ax6000_7m
         path: openwrt/bin/targets/mediatek/filogic/openwrt-mediatek-filogic-xiaomi_redmi-router-ax6000-stock-squashfs-sysupgrade.bin
     - name: Delete workflow runs
-      uses: Mattraks/delete-workflow-runs@2
+      uses: Mattraks/delete-workflow-runs@v2
       with:
         retain_days: 1
         keep_minimum_runs: 1
