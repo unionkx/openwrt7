@@ -1,9 +1,9 @@
-name: Build ax6000_7ice2
+name: Build ax6000_7m2
 on: 
   repository_dispatch:
   workflow_dispatch:
-#  schedule:
-#    - cron: 3 19 * * 2
+  schedule:
+    - cron: 3 19 * * 2
 env:
   CONFIG_FILE: ax6000v.config
   CUSTOM_SH: custom7.sh
@@ -53,11 +53,11 @@ jobs:
     - name: Build firmware
       run: |
         cd openwrt
-        make -j1
+        make -j1 V=s package/manaray/compile
     - name: Upload firmware
       uses: actions/upload-artifact@main
       with:
-        name: ax6000_7ice2
+        name: ax6000_7m2
         path: openwrt/bin/targets/mediatek/filogic/openwrt-mediatek-filogic-xiaomi_redmi-router-ax6000-stock-squashfs-sysupgrade.bin
     - name: Delete workflow runs
       uses: Mattraks/delete-workflow-runs@main
