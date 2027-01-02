@@ -55,12 +55,12 @@ jobs:
         cd openwrt
         make -j1
     - name: Upload firmware
-      uses: actions/upload-artifact@main
+      uses: actions/upload-artifact@7
       with:
         name: ax6000_7m
         path: openwrt/bin/targets/mediatek/filogic/openwrt-mediatek-filogic-xiaomi_redmi-router-ax6000-stock-squashfs-sysupgrade.bin
     - name: Delete workflow runs
-      uses: Mattraks/delete-workflow-runs@main
+      uses: Mattraks/delete-workflow-runs@2
       with:
         retain_days: 1
         keep_minimum_runs: 1
