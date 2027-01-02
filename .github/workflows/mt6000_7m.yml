@@ -1,11 +1,11 @@
-name: Build mt6000_7v
+name: Build mt6000_7m
 on: 
   repository_dispatch:
   workflow_dispatch:
 #  schedule:
 #    - cron: 10 19 * * 2
 env:
-  CONFIG_FILE: mt6000v.config
+  CONFIG_FILE: mt6000m.config
   CUSTOM_SH: custom7.sh
 jobs:
   build:
@@ -57,7 +57,7 @@ jobs:
     - name: Upload firmware
       uses: actions/upload-artifact@main
       with:
-        name: mt6000_7v
+        name: mt6000_7m
         path: openwrt/bin/targets/mediatek/filogic
     - name: Delete workflow runs
       uses: Mattraks/delete-workflow-runs@main
