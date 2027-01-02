@@ -19,7 +19,7 @@ jobs:
       run: |
         sudo rm -rf /usr/local/lib/android /opt/hostedtoolcache/CodeQL /opt/microsoft
         sudo apt-get update
-        sudo apt-get -y install build-essential clang llvm gawk gcc-multilib g++-multilib git libncurses-dev swig unzip bzip2
+        sudo apt-get -y install build-essential clang llvm gawk gcc-multilib g++-multilib git libncurses-dev swig unzip bzip2 flex bison gettext libssl-dev python3-setuptools rsync zlib1g-dev file wget
         sudo apt-get -y autoremove --purge
         sudo apt-get autoclean
     - name: Clone source code
