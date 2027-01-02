@@ -53,7 +53,7 @@ jobs:
     - name: Build firmware
       run: |
         cd openwrt
-        make -j1 V=s package/manaray/compile
+        make -j1
     - name: Upload firmware
       uses: actions/upload-artifact@7
       with:
