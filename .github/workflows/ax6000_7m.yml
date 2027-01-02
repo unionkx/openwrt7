@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
     - name: Checkout
-      uses: actions/checkout@main
+      uses: actions/checkout@6
     - name: Init environment
       env:
         DEBIAN_FRONTEND: noninteractive
