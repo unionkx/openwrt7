@@ -1,4 +1,4 @@
-name: Build ax6000_7ice
+name: Build ax6000_7m
 on: 
   repository_dispatch:
   workflow_dispatch:
@@ -57,7 +57,7 @@ jobs:
     - name: Upload firmware
       uses: actions/upload-artifact@main
       with:
-        name: ax6000_7ice
+        name: ax6000_7m
         path: openwrt/bin/targets/mediatek/filogic/openwrt-mediatek-filogic-xiaomi_redmi-router-ax6000-stock-squashfs-sysupgrade.bin
     - name: Delete workflow runs
       uses: Mattraks/delete-workflow-runs@main
