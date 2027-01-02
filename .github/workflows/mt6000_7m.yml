@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
     - name: Checkout
-      uses: actions/checkout@main
+      uses: actions/checkout@7
     - name: Init environment
       env:
         DEBIAN_FRONTEND: noninteractive
@@ -55,12 +55,12 @@ jobs:
         cd openwrt
         make -j1
     - name: Upload firmware
-      uses: actions/upload-artifact@main
+      uses: actions/upload-artifact@7
       with:
         name: mt6000_7m
         path: openwrt/bin/targets/mediatek/filogic
     - name: Delete workflow runs
-      uses: Mattraks/delete-workflow-runs@main
+      uses: Mattraks/delete-workflow-runs@2
       with:
         retain_days: 1
         keep_minimum_runs: 1
