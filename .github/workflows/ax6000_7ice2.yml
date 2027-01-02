@@ -38,8 +38,7 @@ jobs:
       run: |
         cd openwrt
         git clone --depth=1 -b ice2 https://github.com/unionkx/manaray.git package/manaray/
-        
-        
+
     - name: Config custom
       run: |
         [ -e $CONFIG_FILE ] && mv $CONFIG_FILE openwrt/.config
